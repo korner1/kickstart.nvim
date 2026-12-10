@@ -46,6 +46,30 @@ External Requirements:
 > See [Install Recipes](#Install-Recipes) for additional Windows and Linux specific notes
 > and quick install snippets
 
+### LazyGit integration
+
+Press `<Space>gg` in normal mode, or run `:LazyGit`, to open LazyGit in a
+floating terminal inside Neovim for the current working directory. Select a
+changed file to inspect its diff; press `q` to return to the editor.
+Save your buffers first: LazyGit shows changes on disk, not unsaved edits.
+
+The integration uses your existing system `lazygit` executable and does not
+install another copy. It must be on Neovim's `PATH`; check its resolved path
+with `:echo exepath('lazygit')`.
+
+### Inline Git diff
+
+Run `:InlineDiff` to show all changes in the current buffer with `+` prefixes
+on added lines and `-` prefixes on virtual deleted lines. It expands folds
+and keeps the original buffer editable; the prefixes and deleted lines are
+display-only and are never saved to your file. Unsaved edits are included.
+
+Run `:InlineDiff!` to hide the overlay, or press `<Space>ti` to toggle it.
+The view refreshes with Gitsigns and uses its comparison base (the Git index
+by default). Existing `]c` / `[c` navigation still works. No extra plugin is
+needed. If you enabled the temporary MiniDiff overlay, turn it off first
+with `:lua MiniDiff.toggle_overlay()` to avoid displaying both overlays.
+
 ### Install Kickstart
 
 > [!NOTE]
