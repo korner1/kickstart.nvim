@@ -92,6 +92,11 @@ do
   -- Enable faster startup by caching compiled Lua modules
   vim.loader.enable()
 
+  -- Remove once Plenary, telescope-ui-select, LuaSnip and bufferline use vim.nonnil.
+  if vim.nonnil and vim.F then
+    vim.F.if_nil = vim.nonnil
+  end
+
   -- Set <space> as the leader key
   -- See `:help mapleader`
   --  NOTE: Must happen before plugins are loaded (otherwise wrong leader will be used)
