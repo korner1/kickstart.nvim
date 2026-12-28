@@ -777,7 +777,7 @@ do
   --  See `:help lsp-config` for information about keys and how to configure
   ---@type table<string, vim.lsp.Config>
   local servers = {
-    -- clangd = {},
+    clangd = {},
     -- gopls = {},
     basedpyright = {},
     -- tsc = {},
@@ -787,6 +787,14 @@ do
     --
     -- But for many setups, the LSP (`rust_analyzer`) will work just fine
     -- rust_analyzer = {},
+
+    -- Use the locally compiled binary because Mason's prebuilt texlab requires
+    -- a newer glibc than is available on the LC systems.
+    texlab = {
+      cmd = {
+        vim.fs.joinpath(vim.env.CARGO_INSTALL_ROOT or vim.fs.joinpath(vim.env.HOME, '.cargo'), 'bin', 'texlab'),
+      },
+    },
 
     -- Special Lua Config, as recommended by neovim help docs
     lua_ls = {
@@ -843,7 +851,7 @@ do
   --    :Mason
   --
   -- You can press `g?` for help in this menu.
-  local ensure_installed = vim.tbl_keys(servers or {})
+  local ensure_installed = vim.tbl_filter(function(name) return name ~= 'texlab' end, vim.tbl_keys(servers or {}))
   vim.list_extend(ensure_installed, {
     'ruff',
     'stylua',
@@ -911,8 +919,8 @@ do
   --    See the README about individual language/framework/plugin snippets:
   --    https://github.com/rafamadriz/friendly-snippets
   --
-  -- vim.pack.add { gh 'rafamadriz/friendly-snippets' }
-  -- require('luasnip.loaders.from_vscode').lazy_load()
+  vim.pack.add { gh 'rafamadriz/friendly-snippets' }
+  require('luasnip.loaders.from_vscode').lazy_load()
 
   -- [[ Autocomplete Engine ]]
   vim.pack.add { { src = gh 'saghen/blink.cmp', version = vim.version.range '1.*' } }
